@@ -1,26 +1,53 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  /* Light Mode Palette: Deep blue, white, light grey, subtle orange */
+  --background: #ffffff;
+  --foreground: #111827;
+  --card: #f9fafb;
+  --border: #e5e7eb;
+  --primary: #1e3a8a; /* Deep blue */
+  --accent: #f97316; /* Subtle accent orange */
+  --accent-hover: #ea580c;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+}
+
+.dark {
+  /* Dark Mode Palette */
+  --background: #0f172a; /* Very dark deep blue */
+  --foreground: #f8fafc;
+  --card: #1e293b;
+  --border: #334155;
+  --primary: #60a5fa; /* Lighter blue for dark mode contrast */
+  --accent: #fb923c;
+  --accent-hover: #f97316;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }
